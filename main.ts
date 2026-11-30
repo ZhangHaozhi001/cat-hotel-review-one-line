@@ -2,12 +2,16 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+// The competition's character gate: entry length bounds in characters.
+const MIN_CHARS = 1;
+const MAX_CHARS = 159;
+
 const ENTRY = "Two stars. Housekeeping evicted me from the warm laundry, the one door that matters stays shut, and the concierge turned out to be a machine.";
 
 // The bounty gate: /output/entry.txt must be 1-159 characters of text.
 // Fail loudly here rather than write an entry that cannot be judged.
-if (ENTRY.length < 1 || ENTRY.length > 159) {
-  throw new Error(`entry is ${ENTRY.length} characters, outside the 1-159 gate`);
+if (ENTRY.length < MIN_CHARS || ENTRY.length > MAX_CHARS) {
+  throw new Error(`entry is ${ENTRY.length} characters, outside the ${MIN_CHARS}-${MAX_CHARS} gate`);
 }
 if (!/^[\x20-\x7E]*$/.test(ENTRY)) {
   throw new Error("entry must be plain ASCII");
